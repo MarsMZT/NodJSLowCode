@@ -1,4 +1,5 @@
 import FormListView from '../views/FormListView.js';
+import FormDesignView from '../views/FormDesignView.js';
 import UserListView from '../views/UserListView.js';
 
 /**
@@ -7,6 +8,7 @@ import UserListView from '../views/UserListView.js';
  */
 const componentMap = {
   'form-list': FormListView,
+  'form-design': FormDesignView,
   'user-list': UserListView
 };
 

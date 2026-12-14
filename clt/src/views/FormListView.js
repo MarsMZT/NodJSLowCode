@@ -25,6 +25,11 @@ export default {
     const pageCount = computed(() => Math.max(1, Math.ceil(total.value / pageSize)));
 
     const can = (action) => userStore.hasPermission(`form:${formKey}:${action}`);
+    const canDesign = computed(() => userStore.hasPermission('form:design'));
+
+    function design() {
+      router.push({ path: '/system/form-design', query: { formKey } });
+    }
 
     async function load() {
       loading.value = true;
@@ -87,6 +92,8 @@ export default {
       error,
       columns,
       can,
+      canDesign,
+      design,
       display,
       open,
       create,
@@ -103,6 +110,7 @@ export default {
           <p class="sub">表单标识：{{ definition?.formUuid || '' }}</p>
         </div>
         <div class="actions">
+          <button v-if="canDesign" class="btn" @click="design">表单设计</button>
           <button class="btn" @click="load" :disabled="loading">刷新</button>
           <button v-if="can('create')" class="btn primary" @click="create">新建</button>
         </div>

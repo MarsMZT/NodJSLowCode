@@ -5,6 +5,9 @@ export const api = {
   me: () => http.get('/auth/me'),
   menus: () => http.get('/menus'),
   form: (formKey) => http.get(`/forms/${formKey}`),
+  definitions: () => http.get('/form-definitions'),
+  definition: (formKey) => http.get(`/form-definitions/${formKey}`),
+  saveDefinition: (formKey, data) => http.put(`/form-definitions/${formKey}`, data),
   records: (formKey, params = {}) => {
     const query = new URLSearchParams(params).toString();
     return http.get(`/forms/${formKey}/data${query ? `?${query}` : ''}`);

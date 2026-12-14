@@ -47,6 +47,13 @@ export const menuTree = [
     icon: '系',
     children: [
       {
+        key: 'system-form-design',
+        title: '表单设计',
+        path: '/system/form-design',
+        component: 'form-design',
+        permission: 'form:design'
+      },
+      {
         key: 'system-users',
         title: '用户管理',
         path: '/system/users',

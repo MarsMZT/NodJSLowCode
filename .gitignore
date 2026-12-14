@@ -6,6 +6,9 @@ node_modules/
 *.log
 ~$*
 
+# 运行时数据（表单定义由设计器生成，首次启动自动初始化）
+srv/data/
+
 # 本地配置（含数据库口令，勿提交）
 srv/src/config/config.setting
 
