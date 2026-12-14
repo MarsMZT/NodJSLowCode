@@ -66,9 +66,10 @@ export default {
     }
 
     async function selectForm(key, force = false) {
-      if (!key || key === formKey.value) return;
+      if (!key) return false;
+      if (key === formKey.value && !force) return false;
       if (!force && dirty.value && !window.confirm('当前表单有未保存的修改，切换后将丢失，确定继续吗？')) {
-        return;
+        return false;
       }
       loading.value = true;
       error.value = '';
@@ -80,15 +81,18 @@ export default {
         original.value = JSON.stringify(definition.value);
         selectedIndex.value = definition.value.fields.length ? 0 : -1;
         previewModel.value = {};
+        return true;
       } catch (err) {
         error.value = err.message;
+        return false;
       } finally {
         loading.value = false;
       }
     }
 
-    function onFormChange(key) {
-      selectForm(key);
+    async function onFormChange(key, event) {
+      const switched = await selectForm(key);
+      if (!switched && event) event.target.value = formKey.value;
     }
 
     async function reset() {
@@ -252,7 +256,7 @@ export default {
           </p>
         </div>
         <div class="actions">
-          <select class="input designer-select" :value="formKey" @change="onFormChange($event.target.value)">
+          <select class="input designer-select" :value="formKey" @change="onFormChange($event.target.value, $event)">
             <option v-for="item in definitions" :key="item.formKey" :value="item.formKey">
               {{ item.title }}（{{ item.fieldCount }} 字段）
             </option>
