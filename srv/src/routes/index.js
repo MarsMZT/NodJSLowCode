@@ -3,6 +3,7 @@ import { authRoutes } from './auth.routes.js';
 import { menuRoutes } from './menu.routes.js';
 import { formRoutes } from './form.routes.js';
 import { formDesignRoutes } from './form-design.routes.js';
+import { menuDesignRoutes } from './menu-design.routes.js';
 import { userRoutes } from './user.routes.js';
 
 export function buildRouter() {
@@ -12,6 +13,7 @@ export function buildRouter() {
     ...menuRoutes,
     ...formRoutes,
     ...formDesignRoutes,
+    ...menuDesignRoutes,
     ...userRoutes
   ];
   for (const route of routes) {

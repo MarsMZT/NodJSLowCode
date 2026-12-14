@@ -38,7 +38,7 @@ if (!['MSSQL', 'MYSQL'].includes(dbType)) {
 }
 
 export const config = deepFreeze({
-  PORT: Number(settings.PORT || 3000),
+  PORT: Number(process.env.PORT || settings.PORT || 3000),
   JWT_SECRET: settings.JWT_SECRET || 'lowcode-demo-secret-please-change',
   TOKEN_TTL_SECONDS: Number(settings.TOKEN_TTL_SECONDS || 8 * 3600),
   CLIENT_DIR: resolveClientDir(settings.CLIENT_DIR),

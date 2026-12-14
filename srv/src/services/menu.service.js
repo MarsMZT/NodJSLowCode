@@ -1,4 +1,4 @@
-import { menuTree } from '../data/menus.js';
+import { getMenuDefinition } from './menu-definition.service.js';
 import { hasPermission } from '../security/permissions.js';
 
 function filterNodes(nodes, permissions) {
@@ -18,7 +18,7 @@ function filterNodes(nodes, permissions) {
 
 /** 按登录用户的权限过滤模块树，运行态据此渲染导航与动态路由 */
 export function getMenuTree(user) {
-  return filterNodes(menuTree, user.permissions || []);
+  return filterNodes(getMenuDefinition(), user.permissions || []);
 }
 
 export function getFirstMenuPath(nodes) {

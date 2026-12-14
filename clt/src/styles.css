@@ -413,3 +413,30 @@ button { font-family: inherit; cursor: pointer; }
   .field-list { max-height: 240px; }
   .designer-select { width: 100%; }
 }
+
+/* ---------- 系统框架（菜单）设计器 ---------- */
+.menu-designer {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px; align-items: start;
+}
+.menu-tree { list-style: none; margin: 0; padding: 6px 6px 6px 18px; }
+.menu-designer > .designer-panel > .menu-tree { padding-left: 6px; }
+.menu-tree-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
+  cursor: pointer;
+}
+.menu-tree-row:hover { background: #f7f9fd; }
+.menu-tree-row.active { background: #edf4ff; border-color: #c7d7f5; }
+.tree-caret { width: 14px; flex: none; color: #94a3b8; font-size: 11px; text-align: center; }
+.tree-caret.placeholder { color: #cbd5e1; }
+.tree-title { font-size: 13px; color: #1f2937; white-space: nowrap; }
+.tree-meta {
+  font-size: 11px; color: #94a3b8; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tree-ops { margin-left: auto; display: flex; gap: 2px; flex: none; }
+.tree-ops .link { padding: 1px 4px; }
+@media (max-width: 1200px) {
+  .menu-designer { grid-template-columns: 1fr; }
+}

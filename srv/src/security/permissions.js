@@ -4,6 +4,8 @@
  * 权限码约定：
  *   menu:<module>                 模块菜单可见
  *   form:<formKey>:view|create|update|delete   表单级操作权限
+ *   form:design                   表单定义设计权限
+ *   menu:design                   系统框架/菜单设计权限
  *   *                             超级权限（仅演示用的管理员）
  *
  * 数据范围：
