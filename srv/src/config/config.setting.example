@@ -1,0 +1,13 @@
+{
+  "PORT": 3001,
+  "JWT_SECRET": "please-change-me",
+  "TOKEN_TTL_SECONDS": 28800,
+  "CLIENT_DIR": "../../../clt",
+  "DB": {
+    "TYPE": "MYSQL",
+    "SERVER": "127.0.0.1",
+    "NAME": "AcctFileMng1",
+    "USER": "root",
+    "PWD": "your-db-password"
+  }
+}

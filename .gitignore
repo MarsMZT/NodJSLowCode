@@ -1,0 +1,16 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 运行时产物与日志
+*.log
+~$*
+
+# 本地配置（含数据库口令，勿提交）
+srv/src/config/config.setting
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

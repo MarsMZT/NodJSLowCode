@@ -1,0 +1,17 @@
+{
+  "name": "lowcode-demo-srv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "企业低代码平台演示后端（零依赖 Node.js）",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:sync": "node dataMng/cli.js"
+  },
+  "dependencies": {
+    "mssql": "^12.8.4",
+    "mysql2": "^3.26.1",
+    "xlsx": "^0.18.5"
+  }
+}
